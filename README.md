@@ -12,7 +12,7 @@ En webbapp för privatekonomi där hushållet behandlas som ett företag: tillg�
 - **Mål** – sparmål, mål för nettoförmögenhet och mål att minska skulderna. Visar hur mycket som behöver sparas/amorteras per månad.
 - **Inställningar** – export/import som JSON, exempeldata och radering.
 
-Data sparas lokalt i webbläsaren (`localStorage`). Inget skickas till någon server, så exportera gärna en backup ibland.
+Data sparas lokalt i webbläsaren (`localStorage`). När appen körs som en claude.ai-artifact sparas den dessutom privat på ditt claude.ai-konto, så att den följer med mellan dator och mobil (se `src/platform.ts`).
 
 ## Kom igång
 
@@ -21,6 +21,7 @@ npm install
 npm run dev      # utvecklingsserver på http://localhost:5173
 npm test         # enhetstester för beräkningarna
 npm run build    # statisk build i dist/
+npm run build:single  # allt i en enda HTML-fil i dist-single/ (för publicering som artifact)
 ```
 
 `dist/` kan läggas på valfri statisk hosting (t.ex. GitHub Pages), eftersom appen använder relativa sökvägar.

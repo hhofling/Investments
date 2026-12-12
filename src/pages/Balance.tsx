@@ -1,8 +1,10 @@
 import { balanceSheet, debtCosts, type BalanceLine } from '../calc';
 import { money, pct, todayIso } from '../format';
 import type { Household } from '../types';
+import { useConfirm } from '../components/Confirm';
 
 export function Balance({ h, setH }: { h: Household; setH: (h: Household) => void }) {
+  const ask = useConfirm();
   const bs = balanceSheet(h);
   const dc = debtCosts(h.liabilities);
   const c = h.currency;
@@ -13,8 +15,8 @@ export function Balance({ h, setH }: { h: Household; setH: (h: Household) => voi
     const snap = { date, assets: bs.totalAssets, liabilities: bs.totalLiabilities, equity: bs.equity };
     setH({ ...h, snapshots: [...h.snapshots.filter((s) => s.date !== date), snap] });
   };
-  const removeSnap = (date: string) => {
-    if (confirm(`Ta bort bokslutet ${date}?`)) setH({ ...h, snapshots: h.snapshots.filter((s) => s.date !== date) });
+  const removeSnap = async (date: string) => {
+    if (await ask(`Ta bort bokslutet ${date}?`, 'Ta bort')) setH({ ...h, snapshots: h.snapshots.filter((s) => s.date !== date) });
   };
 
   return (

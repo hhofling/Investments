@@ -121,3 +121,16 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 .spark-line { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .spark-area { fill: var(--accent); opacity: .1; }
 .spark-dot { fill: var(--accent); }
+
+.sync { display: block; font-size: .72rem; font-weight: 500; color: #b8c6da; margin-top: .15rem; min-height: 1em; }
+.sync.error { color: #ffb4b4; }
+@media (max-width: 760px) { .brand { display: flex; align-items: baseline; justify-content: space-between; } }
+.notice { background: var(--bg); padding: .6rem .8rem; border-radius: 8px; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; color: var(--accent); }
+.paste { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; align-items: flex-start; }
+.paste textarea { width: 100%; font: inherit; font-size: .85rem; padding: .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.modal { background: var(--card); border-radius: 12px; padding: 1.25rem; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.modal p { margin-top: 0; }
+input, select, textarea, button { font-size: 16px; }

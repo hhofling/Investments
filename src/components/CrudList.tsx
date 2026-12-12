@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { uid } from '../format';
+import { useConfirm } from './Confirm';
 
 export type Field<T> = {
   key: keyof T & string;
@@ -35,6 +36,7 @@ type Props<T extends { id: string }> = {
 
 export function CrudList<T extends { id: string }>(p: Props<T>) {
   const [draft, setDraft] = useState<Partial<T> | null>(null);
+  const ask = useConfirm();
   const editing = draft && 'id' in draft && draft.id;
 
   const save = (e: React.FormEvent) => {
@@ -50,8 +52,8 @@ export function CrudList<T extends { id: string }>(p: Props<T>) {
     setDraft(null);
   };
 
-  const remove = (item: T) => {
-    if (confirm(`Ta bort "${(item as { name?: string }).name ?? 'posten'}"?`)) {
+  const remove = async (item: T) => {
+    if (await ask(`Ta bort "${(item as { name?: string }).name ?? 'posten'}"?`, 'Ta bort')) {
       p.onChange(p.items.filter((i) => i.id !== item.id));
     }
   };

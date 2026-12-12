@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useHousehold } from './store';
+import { ConfirmProvider } from './components/Confirm';
 import { Overview } from './pages/Overview';
 import { Balance } from './pages/Balance';
 import { Assets } from './pages/Assets';
@@ -21,7 +22,7 @@ const NAV: { id: Page; label: string; icon: string }[] = [
 ];
 
 export default function App() {
-  const [h, setH] = useHousehold();
+  const [h, setH, status] = useHousehold();
   const [page, setPage] = useState<Page>(() => (location.hash.slice(1) as Page) || 'overview');
   useEffect(() => {
     const onHash = () => setPage((location.hash.slice(1) as Page) || 'overview');
@@ -36,9 +37,15 @@ export default function App() {
   const current = NAV.find((n) => n.id === page) ?? NAV[0];
 
   return (
+    <ConfirmProvider>
     <div className="app">
       <aside className="sidebar">
-        <div className="brand">{h.name}</div>
+        <div className="brand">
+          {h.name}
+          <span className={`sync ${status}`} title={status === 'cloud' ? 'Synkas till ditt konto' : status === 'local' ? 'Sparas i webbläsaren' : ''}>
+            {status === 'cloud' ? '☁ Synkat' : status === 'saving' ? 'Sparar …' : status === 'error' ? 'Offline' : status === 'local' ? 'Lokalt' : ''}
+          </span>
+        </div>
         <nav>
           {NAV.map((n) => (
             <button key={n.id} className={n.id === current.id ? 'active' : ''} onClick={() => go(n.id)}>
@@ -55,8 +62,9 @@ export default function App() {
         {current.id === 'liabilities' && <Liabilities h={h} setH={setH} />}
         {current.id === 'investments' && <Investments h={h} setH={setH} />}
         {current.id === 'goals' && <Goals h={h} setH={setH} />}
-        {current.id === 'settings' && <Settings h={h} setH={setH} />}
+        {current.id === 'settings' && <Settings h={h} setH={setH} status={status} />}
       </main>
     </div>
+    </ConfirmProvider>
   );
 }

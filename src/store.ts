@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { cloudDoc, type DocRef } from './platform';
 import type { Household } from './types';
 
 const STORAGE_KEY = 'hushallet-ab/v1';
@@ -39,12 +40,72 @@ export function load(): Household {
   }
 }
 
+function saveLocal(h: Household) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(h));
+  } catch {
+    /* localStorage kan saknas i vissa vyer */
+  }
+}
+
+const hasData = (h: Household) =>
+  h.assets.length + h.liabilities.length + h.investments.length + h.goals.length + h.snapshots.length > 0;
+
+/** 'local' = bara i webbläsaren, 'cloud' = synkas till ditt claude.ai-konto. */
+export type SyncStatus = 'local' | 'connecting' | 'cloud' | 'saving' | 'error';
+
 export function useHousehold() {
   const [household, setHousehold] = useState<Household>(load);
+  const [status, setStatus] = useState<SyncStatus>('connecting');
+  const doc = useRef<DocRef | null>(null);
+  const ready = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  // Koppla upp mot molnlagring om appen körs som claude.ai-artifact.
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(household));
+    let cancelled = false;
+    (async () => {
+      const ref = await cloudDoc();
+      if (cancelled) return;
+      if (!ref) return setStatus('local');
+      try {
+        const snap = await ref.get();
+        if (cancelled) return;
+        if (snap.exists) {
+          setHousehold(normalize(snap.data()));
+        } else if (!snap.metadata?.fromCache) {
+          const local = load();
+          if (hasData(local)) await ref.set(JSON.parse(JSON.stringify(local)));
+        } else {
+          return setStatus('error');
+        }
+        doc.current = ref;
+        ready.current = true;
+        setStatus('cloud');
+      } catch {
+        if (!cancelled) setStatus('error');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    saveLocal(household);
+    if (!ready.current || !doc.current) return;
+    window.clearTimeout(timer.current);
+    setStatus('saving');
+    const ref = doc.current;
+    timer.current = window.setTimeout(() => {
+      ref
+        .set(JSON.parse(JSON.stringify(household)))
+        .then(() => setStatus('cloud'))
+        .catch(() => setStatus('error'));
+    }, 600);
   }, [household]);
-  return [household, setHousehold] as const;
+
+  return [household, setHousehold, status] as const;
 }
 
 export function exampleHousehold(): Household {
