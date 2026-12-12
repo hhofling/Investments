@@ -1,4 +1,4 @@
-import { balanceSheet, debtCosts, goalProgress, investmentSummary } from '../calc';
+import { balanceSheet, debtCosts, goalProgress, incomeStatement, investmentSummary } from '../calc';
 import { Sparkline } from '../components/Bars';
 import { money, pct } from '../format';
 import type { Household } from '../types';
@@ -8,6 +8,7 @@ export function Overview({ h, go }: { h: Household; go: (p: Page) => void }) {
   const bs = balanceSheet(h);
   const dc = debtCosts(h.liabilities);
   const inv = investmentSummary(h.investments);
+  const is = incomeStatement(h);
   const c = h.currency;
   const history = [...h.snapshots].sort((a, b) => a.date.localeCompare(b.date));
   const last = history[history.length - 1];
@@ -19,6 +20,9 @@ export function Overview({ h, go }: { h: Household; go: (p: Page) => void }) {
           sub={last ? `${bs.equity - last.equity >= 0 ? '+' : ''}${money(bs.equity - last.equity, c)} sedan bokslut ${last.date}` : 'Inget bokslut gjort ännu'} />
         <Kpi label="Totala tillgångar" value={money(bs.totalAssets, c)} />
         <Kpi label="Totala skulder" value={money(bs.totalLiabilities, c)} />
+        {h.incomes.length + h.expenses.length > 0 && (
+          <Kpi label="Resultat / mån (sparande)" value={money(is.result, c)} tone={is.result >= 0 ? 'pos' : 'neg'} sub={`Sparkvot ${pct(is.savingsRate)}`} />
+        )}
         <Kpi label="Soliditet" value={pct(bs.solidity)} sub="Eget kapital / tillgångar" />
         <Kpi label="Skuldkostnad / mån" value={money(dc.monthlyTotal, c)} sub={`Ränta ${money(dc.monthlyInterest, c)} + amortering ${money(dc.monthlyAmortization, c)}`} />
         <Kpi label="Investeringar" value={money(inv.marketValue, c)} tone={inv.gain >= 0 ? 'pos' : 'neg'}
@@ -62,6 +66,7 @@ export function Overview({ h, go }: { h: Household; go: (p: Page) => void }) {
           <ol>
             <li><button className="link" onClick={() => go('assets')}>Lägg in tillgångar</button> (bostad, bil, bankkonton, pension)</li>
             <li><button className="link" onClick={() => go('liabilities')}>Lägg in skulder</button> (bolån, billån, CSN …)</li>
+            <li><button className="link" onClick={() => go('budget')}>Lägg in intäkter och kostnader</button> för att få en resultaträkning</li>
             <li><button className="link" onClick={() => go('investments')}>Lägg in investeringar</button> (fonder, aktier)</li>
             <li><button className="link" onClick={() => go('balance')}>Gör ett bokslut</button> varje månad för att följa utvecklingen</li>
           </ol>

@@ -103,3 +103,42 @@ describe('import', () => {
     expect(n.assets).toEqual([]);
   });
 });
+
+import { incomeStatement, interestDeductionYearly, monthly } from './calc';
+
+describe('resultaträkning', () => {
+  it('räknar om frekvenser till månad', () => {
+    expect(monthly({ amount: 12_000, frequency: 'ar' })).toBe(1_000);
+    expect(monthly({ amount: 3_000, frequency: 'kvartal' })).toBe(1_000);
+    expect(monthly({ amount: 1_000, frequency: 'manad' })).toBe(1_000);
+  });
+
+  it('skattereduktion 30 % upp till 100 000 kr, 21 % över', () => {
+    expect(interestDeductionYearly(50_000)).toBe(15_000);
+    expect(interestDeductionYearly(150_000)).toBe(30_000 + 10_500);
+    expect(interestDeductionYearly(0)).toBe(0);
+  });
+
+  it('ställer upp resultaträkningen från exempeldata', () => {
+    const h = exampleHousehold();
+    const r = incomeStatement(h);
+    expect(r.totalRevenue).toBe(63_550);
+    expect(r.financialIncome).toBe(500);
+    expect(r.totalOperatingCosts).toBe(34_600);
+    expect(r.operatingResult).toBe(28_950);
+    expect(r.interestCost).toBeCloseTo(7_062.92, 1);
+    expect(r.interestDeduction).toBeCloseTo((84_755 * 0.3) / 12, 0);
+    expect(r.result).toBeCloseTo(r.operatingResult + r.financialIncome - r.interestCost + r.interestDeduction);
+    expect(r.freeCashFlow).toBeCloseTo(r.result - 7_150);
+    expect(r.savingsRate).toBeCloseTo(r.result / 64_050);
+    expect(r.bufferMonths).toBeGreaterThan(0);
+  });
+
+  it('fungerar utan intäkter och kostnader (gammal data)', () => {
+    const h = normalize({ liabilities: [{ id: 'l', name: 'L', category: 'csn', balance: 12_000, interestRate: 10, monthlyAmortization: 100 }] });
+    const r = incomeStatement(h);
+    expect(r.totalRevenue).toBe(0);
+    expect(r.result).toBeCloseTo(-100 + 30);
+    expect(r.savingsRate).toBeNull();
+  });
+});

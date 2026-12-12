@@ -11,6 +11,8 @@ export const emptyHousehold = (): Household => ({
   liabilities: [],
   investments: [],
   goals: [],
+  incomes: [],
+  expenses: [],
   snapshots: [],
 });
 
@@ -27,6 +29,8 @@ export function normalize(raw: unknown): Household {
     liabilities: arr(r.liabilities),
     investments: arr(r.investments),
     goals: arr(r.goals),
+    incomes: arr(r.incomes),
+    expenses: arr(r.expenses),
     snapshots: arr(r.snapshots),
   };
 }
@@ -49,7 +53,7 @@ function saveLocal(h: Household) {
 }
 
 const hasData = (h: Household) =>
-  h.assets.length + h.liabilities.length + h.investments.length + h.goals.length + h.snapshots.length > 0;
+  h.assets.length + h.liabilities.length + h.investments.length + h.goals.length + h.incomes.length + h.expenses.length + h.snapshots.length > 0;
 
 /** 'local' = bara i webbläsaren, 'cloud' = synkas till ditt claude.ai-konto. */
 export type SyncStatus = 'local' | 'connecting' | 'cloud' | 'saving' | 'error';
@@ -126,6 +130,26 @@ export function exampleHousehold(): Household {
       { id: 'i1', name: 'Global indexfond', type: 'fond', account: 'ISK', costBasis: 210_000, marketValue: 268_000 },
       { id: 'i2', name: 'Sverigefond', type: 'fond', account: 'ISK', costBasis: 80_000, marketValue: 91_500 },
       { id: 'i3', name: 'Investmentbolag', type: 'aktie', account: 'ISK', costBasis: 45_000, marketValue: 52_300 },
+    ],
+    incomes: [
+      { id: 'n1', name: 'Lön person 1', category: 'lon', amount: 32_500, frequency: 'manad' },
+      { id: 'n2', name: 'Lön person 2', category: 'lon', amount: 29_800, frequency: 'manad' },
+      { id: 'n3', name: 'Barnbidrag', category: 'bidrag', amount: 1_250, frequency: 'manad' },
+      { id: 'n4', name: 'Utdelningar', category: 'kapital', amount: 6_000, frequency: 'ar' },
+    ],
+    expenses: [
+      { id: 'e1', name: 'Månadsavgift BRF', category: 'boende', amount: 4_850, frequency: 'manad' },
+      { id: 'e2', name: 'El och bredband', category: 'boende', amount: 1_400, frequency: 'manad' },
+      { id: 'e3', name: 'Mat', category: 'mat', amount: 11_000, frequency: 'manad' },
+      { id: 'e4', name: 'Bil: bränsle, skatt, service', category: 'transport', amount: 3_200, frequency: 'manad' },
+      { id: 'e5', name: 'Försäkringar', category: 'forsakring', amount: 9_600, frequency: 'ar' },
+      { id: 'e6', name: 'Förskola och aktiviteter', category: 'barn', amount: 2_300, frequency: 'manad' },
+      { id: 'e7', name: 'Mobil, streaming', category: 'abonnemang', amount: 950, frequency: 'manad' },
+      { id: 'e8', name: 'Semester', category: 'noje', amount: 30_000, frequency: 'ar' },
+      { id: 'e9', name: 'Kläder', category: 'klader', amount: 1_500, frequency: 'manad' },
+      { id: 'e10', name: 'Restaurang och fritid', category: 'noje', amount: 3_000, frequency: 'manad' },
+      { id: 'e11', name: 'Tandvård, gym', category: 'halsa', amount: 600, frequency: 'manad' },
+      { id: 'e12', name: 'Diverse', category: 'ovrigt', amount: 2_500, frequency: 'manad' },
     ],
     goals: [
       { id: 'g1', name: 'Buffert 6 månader', kind: 'sparande', targetAmount: 150_000, savedAmount: 85_000, deadline: '2027-12-31' },

@@ -134,3 +134,15 @@ summary { cursor: pointer; color: var(--accent); }
 .modal { background: var(--card); border-radius: 12px; padding: 1.25rem; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
 .modal p { margin-top: 0; }
 input, select, textarea, button { font-size: 16px; }
+.lead { margin-top: -.25rem; max-width: 70ch; }
+table.is td { border-bottom: 0; padding: .3rem .5rem; }
+.is-head td { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 600; padding-top: 1rem !important; }
+.is-sum td { border-top: 1px solid var(--line) !important; font-weight: 600; }
+.is-strong td { border-top: 1px solid var(--line) !important; font-weight: 700; }
+.is-total td { border-top: 2px solid var(--text) !important; font-weight: 700; font-size: 1.05rem; }
+@media (max-width: 600px) {
+  table.is th:nth-child(3), table.is td:nth-child(3) { display: none; }
+  table.is { font-size: .88rem; }
+  .ratios { grid-template-columns: 1fr; gap: .2rem; }
+  .ratios dd { margin-bottom: .6rem; }
+}

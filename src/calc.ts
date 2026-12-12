@@ -1,4 +1,12 @@
 import {
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
+  type Expense,
+  type FlowItem,
+  type Frequency,
+  type Income,
+} from './types';
+import {
   ASSET_CATEGORIES,
   FIXED_ASSET_CATEGORIES,
   LIABILITY_CATEGORIES,
@@ -195,5 +203,99 @@ export function goalProgress(goal: Goal, h: Household, today: Date = new Date())
     monthsLeft,
     monthlyNeeded: reached ? 0 : monthsLeft > 0 ? remaining / monthsLeft : null,
     reached,
+  };
+}
+
+// ---------- Resultaträkning ----------
+
+
+const PER_MONTH: Record<Frequency, number> = { manad: 1, kvartal: 1 / 3, ar: 1 / 12 };
+
+export function monthly(item: Pick<FlowItem<string>, 'amount' | 'frequency'>): number {
+  return (Number.isFinite(item.amount) ? item.amount : 0) * (PER_MONTH[item.frequency] ?? 1);
+}
+
+/** Skattereduktion för ränteutgifter: 30 % upp till 100 000 kr/år, 21 % på resten (per år). */
+export function interestDeductionYearly(yearlyInterest: number): number {
+  if (yearlyInterest <= 0) return 0;
+  return Math.min(yearlyInterest, 100_000) * 0.3 + Math.max(0, yearlyInterest - 100_000) * 0.21;
+}
+
+export interface IncomeStatement {
+  /** Alla belopp per månad */
+  revenue: BalanceLine[];
+  totalRevenue: number;
+  operatingCosts: BalanceLine[];
+  totalOperatingCosts: number;
+  operatingResult: number;
+  financialIncome: number;
+  interestCost: number;
+  interestDeduction: number;
+  netFinancial: number;
+  /** Resultat = månadens sparande (ökning av eget kapital före värdeförändringar) */
+  result: number;
+  amortization: number;
+  /** Kvar i plånboken efter amortering */
+  freeCashFlow: number;
+  /** Resultat / alla intäkter */
+  savingsRate: number | null;
+  /** Boendekostnad (drift + ränta efter avdrag) / intäkter */
+  housingShare: number | null;
+  /** Hur många månaders utgifter (inkl. ränta och amortering) som täcks av bankkonton */
+  bufferMonths: number | null;
+}
+
+function groupFlows<C extends string>(items: FlowItem<C>[], labels: Record<C, string>, skip: C[] = []): BalanceLine[] {
+  return (Object.keys(labels) as C[])
+    .filter((c) => !skip.includes(c))
+    .map((c) => ({ label: labels[c], amount: sum(items.filter((i) => i.category === c).map(monthly)) }))
+    .filter((l) => l.amount !== 0);
+}
+
+export function incomeStatement(h: Household): IncomeStatement {
+  const incomes: Income[] = h.incomes ?? [];
+  const expenses: Expense[] = h.expenses ?? [];
+  const revenue = groupFlows(incomes, INCOME_CATEGORIES, ['kapital']);
+  const totalRevenue = sum(revenue.map((l) => l.amount));
+  const operatingCosts = groupFlows(expenses, EXPENSE_CATEGORIES);
+  const totalOperatingCosts = sum(operatingCosts.map((l) => l.amount));
+  const operatingResult = totalRevenue - totalOperatingCosts;
+
+  const financialIncome = sum(incomes.filter((i) => i.category === 'kapital').map(monthly));
+  const dc = debtCosts(h.liabilities);
+  const interestCost = dc.monthlyInterest;
+  const interestDeduction = interestDeductionYearly(interestCost * 12) / 12;
+  const netFinancial = financialIncome - interestCost + interestDeduction;
+  const result = operatingResult + netFinancial;
+  const allIncome = totalRevenue + financialIncome;
+
+  const housingOps = sum(expenses.filter((e) => e.category === 'boende').map(monthly));
+  const housingLoanIds = new Set(h.assets.filter((a) => a.category === 'bostad').map((a) => a.id));
+  const housingInterest = sum(
+    h.liabilities
+      .filter((l) => l.category === 'bolan' || (l.securedBy && housingLoanIds.has(l.securedBy)))
+      .map((l) => (l.balance * l.interestRate) / 1200),
+  );
+  const housingNet = housingOps + housingInterest * (interestCost > 0 ? 1 - interestDeduction / interestCost : 1);
+
+  const cash = sum(h.assets.filter((a) => a.category === 'bank').map((a) => a.value));
+  const monthlyOutflow = totalOperatingCosts + interestCost - interestDeduction + dc.monthlyAmortization;
+
+  return {
+    revenue,
+    totalRevenue,
+    operatingCosts,
+    totalOperatingCosts,
+    operatingResult,
+    financialIncome,
+    interestCost,
+    interestDeduction,
+    netFinancial,
+    result,
+    amortization: dc.monthlyAmortization,
+    freeCashFlow: result - dc.monthlyAmortization,
+    savingsRate: allIncome > 0 ? result / allIncome : null,
+    housingShare: allIncome > 0 ? housingNet / allIncome : null,
+    bufferMonths: monthlyOutflow > 0 ? cash / monthlyOutflow : null,
   };
 }

@@ -7,13 +7,17 @@ import { Assets } from './pages/Assets';
 import { Liabilities } from './pages/Liabilities';
 import { Investments } from './pages/Investments';
 import { Goals } from './pages/Goals';
+import { Budget } from './pages/Budget';
+import { IncomeStatementPage } from './pages/IncomeStatement';
 import { Settings } from './pages/Settings';
 
-export type Page = 'overview' | 'balance' | 'assets' | 'liabilities' | 'investments' | 'goals' | 'settings';
+export type Page = 'overview' | 'balance' | 'income' | 'budget' | 'assets' | 'liabilities' | 'investments' | 'goals' | 'settings';
 
 const NAV: { id: Page; label: string; icon: string }[] = [
   { id: 'overview', label: 'Översikt', icon: '📊' },
   { id: 'balance', label: 'Balansräkning', icon: '⚖️' },
+  { id: 'income', label: 'Resultaträkning', icon: '🧾' },
+  { id: 'budget', label: 'Intäkter & kostnader', icon: '💰' },
   { id: 'assets', label: 'Tillgångar', icon: '🏠' },
   { id: 'liabilities', label: 'Skulder', icon: '💳' },
   { id: 'investments', label: 'Investeringar', icon: '📈' },
@@ -58,6 +62,8 @@ export default function App() {
         <h1>{current.label}</h1>
         {current.id === 'overview' && <Overview h={h} go={go} />}
         {current.id === 'balance' && <Balance h={h} setH={setH} />}
+        {current.id === 'income' && <IncomeStatementPage h={h} go={go} />}
+        {current.id === 'budget' && <Budget h={h} setH={setH} />}
         {current.id === 'assets' && <Assets h={h} setH={setH} />}
         {current.id === 'liabilities' && <Liabilities h={h} setH={setH} />}
         {current.id === 'investments' && <Investments h={h} setH={setH} />}

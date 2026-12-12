@@ -49,6 +49,22 @@ export interface Goal {
   deadline: string;
 }
 
+export type IncomeCategory = 'lon' | 'bidrag' | 'pension' | 'kapital' | 'sidoinkomst' | 'ovrigt';
+export type ExpenseCategory =
+  | 'boende' | 'mat' | 'transport' | 'forsakring' | 'barn' | 'halsa' | 'abonnemang' | 'noje' | 'klader' | 'ovrigt';
+export type Frequency = 'manad' | 'kvartal' | 'ar';
+
+/** En återkommande intäkt eller kostnad. Belopp efter skatt. */
+export interface FlowItem<C extends string> {
+  id: string;
+  name: string;
+  category: C;
+  amount: number;
+  frequency: Frequency;
+}
+export type Income = FlowItem<IncomeCategory>;
+export type Expense = FlowItem<ExpenseCategory>;
+
 export interface Snapshot {
   /** ISO-datum, YYYY-MM-DD */
   date: string;
@@ -64,6 +80,8 @@ export interface Household {
   liabilities: Liability[];
   investments: Investment[];
   goals: Goal[];
+  incomes: Income[];
+  expenses: Expense[];
   snapshots: Snapshot[];
 }
 
@@ -105,6 +123,34 @@ export const GOAL_KINDS: Record<GoalKind, string> = {
   sparande: 'Spara till något',
   nettoformogenhet: 'Nå en nettoförmögenhet',
   skuldfri: 'Minska skulderna till',
+};
+
+export const INCOME_CATEGORIES: Record<IncomeCategory, string> = {
+  lon: 'Lön (efter skatt)',
+  bidrag: 'Barnbidrag / bidrag',
+  pension: 'Pension',
+  kapital: 'Utdelning / ränteintäkt',
+  sidoinkomst: 'Sidoinkomst',
+  ovrigt: 'Övrigt',
+};
+
+export const EXPENSE_CATEGORIES: Record<ExpenseCategory, string> = {
+  boende: 'Boende (avgift, el, drift)',
+  mat: 'Mat och hushåll',
+  transport: 'Transport / bil',
+  forsakring: 'Försäkringar',
+  barn: 'Barn',
+  halsa: 'Hälsa',
+  abonnemang: 'Abonnemang',
+  noje: 'Nöje och resor',
+  klader: 'Kläder',
+  ovrigt: 'Övrigt',
+};
+
+export const FREQUENCIES: Record<Frequency, string> = {
+  manad: 'Per månad',
+  kvartal: 'Per kvartal',
+  ar: 'Per år',
 };
 
 /** Anläggningstillgångar i balansräkningen; resten räknas som omsättningstillgångar. */

@@ -5,6 +5,7 @@ En webbapp för privatekonomi där hushållet behandlas som ett företag: tillg�
 ## Funktioner
 
 - **Översikt** – eget kapital (nettoförmögenhet), soliditet, skuldkostnad per månad, investeringarnas avkastning, utveckling över tid och målen i korthet.
+- **Resultaträkning** – intäkter och kostnader (budget) uppställda som i ett bolag: rörelseresultat, finansiella poster med räntor från skulderna och uppskattad skattereduktion, resultat (sparande) och amortering. Nyckeltal: sparkvot, boendekostnad och buffert.
 - **Balansräkning** – uppställd som i ett bolag (anläggnings-/omsättningstillgångar, eget kapital, lång-/kortfristiga skulder) med nyckeltal. Knappen *Gör bokslut* sparar dagens siffror så att du kan följa utvecklingen månad för månad.
 - **Tillgångar** – bostad, fordon, bankkonton, pension m.m., med belåningsgrad när ett lån är kopplat till tillgången.
 - **Skulder** – ränta, amortering, månadskostnad och tid kvar till skuldfrihet.
