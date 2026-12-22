@@ -146,3 +146,30 @@ table.is td { border-bottom: 0; padding: .3rem .5rem; }
   .ratios { grid-template-columns: 1fr; gap: .2rem; }
   .ratios dd { margin-bottom: .6rem; }
 }
+
+/* Chatt med Claude */
+.assistant-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; border-radius: 99px; padding: .75rem 1.2rem; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.assistant { position: fixed; right: 1.25rem; bottom: 4.75rem; z-index: 40; width: min(440px, calc(100vw - 2rem)); height: min(640px, calc(100vh - 6.5rem)); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden; }
+.assistant-head { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.assistant-log { flex: 1; min-height: 0; overflow-y: auto; padding: .75rem 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.assistant-input { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid var(--line); align-items: flex-end; }
+.assistant-input textarea { flex: 1; font: inherit; font-size: 16px; padding: .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); resize: none; }
+.bubble { padding: .55rem .75rem; border-radius: 12px; max-width: 92%; font-size: .92rem; }
+.bubble p { margin: 0; white-space: pre-wrap; }
+.bubble.me { align-self: flex-end; background: var(--accent); color: #fff; }
+.bubble.bot { align-self: flex-start; background: var(--bg); }
+.chip { display: block; margin: .4rem 0; text-align: left; font-size: .85rem; padding: .4rem .7rem; border-radius: 99px; }
+.proposal { margin-top: .6rem; display: flex; flex-direction: column; gap: .5rem; }
+.change { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .6rem; font-size: .85rem; }
+.change.new { border-color: var(--pos); }
+.change.del { border-color: var(--neg); }
+.change-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: .4rem; }
+.change-fields label { display: flex; flex-direction: column; gap: .15rem; font-size: .78rem; color: var(--muted); }
+.change-fields label.changed span { color: var(--accent); font-weight: 600; }
+.change-fields em { font-style: normal; font-weight: 400; color: var(--muted); }
+.change-fields input, .change-fields select { font: inherit; font-size: 16px; padding: .35rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); width: 100%; }
+@media (max-width: 600px) {
+  .assistant { right: .5rem; left: .5rem; width: auto; bottom: 4.25rem; height: calc(100vh - 9rem); }
+  .assistant-fab { right: .75rem; bottom: .75rem; }
+}
+main { padding-bottom: 5rem; }

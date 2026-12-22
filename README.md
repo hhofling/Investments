@@ -11,6 +11,7 @@ En webbapp för privatekonomi där hushållet behandlas som ett företag: tillg�
 - **Skulder** – ränta, amortering, månadskostnad och tid kvar till skuldfrihet.
 - **Investeringar** – innehav per typ och konto (ISK, KF, AF …) med avkastning.
 - **Mål** – sparmål, mål för nettoförmögenhet och mål att minska skulderna. Visar hur mycket som behöver sparas/amorteras per månad.
+- **Fråga Claude** – en chattruta (i claude.ai-versionen) där du ber Claude ändra, lägga till eller ta bort poster. Förslagen visas som inputfält som du kan justera innan du sparar, och kan ångras.
 - **Inställningar** – export/import som JSON, exempeldata och radering.
 
 Data sparas lokalt i webbläsaren (`localStorage`). När appen körs som en claude.ai-artifact sparas den dessutom privat på ditt claude.ai-konto, så att den följer med mellan dator och mobil (se `src/platform.ts`).

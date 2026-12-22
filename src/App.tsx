@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useHousehold } from './store';
 import { ConfirmProvider } from './components/Confirm';
+import { Assistant } from './components/Assistant';
 import { Overview } from './pages/Overview';
 import { Balance } from './pages/Balance';
 import { Assets } from './pages/Assets';
@@ -70,6 +71,7 @@ export default function App() {
         {current.id === 'goals' && <Goals h={h} setH={setH} />}
         {current.id === 'settings' && <Settings h={h} setH={setH} status={status} />}
       </main>
+      <Assistant h={h} setH={setH} />
     </div>
     </ConfirmProvider>
   );
