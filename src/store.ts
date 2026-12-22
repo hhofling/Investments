@@ -112,49 +112,87 @@ export function useHousehold() {
   return [household, setHousehold, status] as const;
 }
 
+/**
+ * Exempeldata: en svensk familj med två vuxna och två barn i villa, med en bil och en sommarstuga.
+ * Uppskattade nivåer för 2026, avrundade. Lönerna är efter skatt (ca 42 000 och 38 000 kr före skatt).
+ */
 export function exampleHousehold(): Household {
   return {
     ...emptyHousehold(),
+    name: 'Familjen AB',
     assets: [
-      { id: 'a1', name: 'Bostadsrätt', category: 'bostad', value: 3_800_000 },
-      { id: 'a2', name: 'Bil', category: 'fordon', value: 120_000 },
-      { id: 'a3', name: 'Buffertkonto', category: 'bank', value: 85_000 },
-      { id: 'a4', name: 'Tjänstepension', category: 'pension', value: 640_000 },
+      { id: 'a1', name: 'Villa', category: 'bostad', value: 4_200_000 },
+      { id: 'a2', name: 'Sommarstuga', category: 'bostad', value: 1_300_000 },
+      { id: 'a3', name: 'Bil (Volvo V60, 2021)', category: 'fordon', value: 190_000 },
+      { id: 'a4', name: 'Lönekonto', category: 'bank', value: 25_000 },
+      { id: 'a5', name: 'Buffertkonto', category: 'bank', value: 90_000 },
+      { id: 'a6', name: 'Tjänstepension vuxen 1', category: 'pension', value: 520_000 },
+      { id: 'a7', name: 'Tjänstepension vuxen 2', category: 'pension', value: 410_000 },
     ],
     liabilities: [
-      { id: 'l1', name: 'Bolån SEB', category: 'bolan', balance: 2_450_000, interestRate: 3.2, monthlyAmortization: 4_100, securedBy: 'a1' },
-      { id: 'l2', name: 'Billån', category: 'billan', balance: 65_000, interestRate: 6.9, monthlyAmortization: 2_000, securedBy: 'a2' },
-      { id: 'l3', name: 'CSN', category: 'csn', balance: 110_000, interestRate: 1.7, monthlyAmortization: 1_050 },
+      { id: 'l1', name: 'Bolån villa', category: 'bolan', balance: 2_900_000, interestRate: 3.3, monthlyAmortization: 4_850, securedBy: 'a1' },
+      { id: 'l2', name: 'Bolån sommarstuga', category: 'bolan', balance: 600_000, interestRate: 3.5, monthlyAmortization: 500, securedBy: 'a2' },
+      { id: 'l3', name: 'Billån', category: 'billan', balance: 110_000, interestRate: 6.5, monthlyAmortization: 2_600, securedBy: 'a3' },
+      { id: 'l4', name: 'CSN vuxen 1', category: 'csn', balance: 85_000, interestRate: 1.6, monthlyAmortization: 900 },
+      { id: 'l5', name: 'CSN vuxen 2', category: 'csn', balance: 120_000, interestRate: 1.6, monthlyAmortization: 1_100 },
     ],
     investments: [
-      { id: 'i1', name: 'Global indexfond', type: 'fond', account: 'ISK', costBasis: 210_000, marketValue: 268_000 },
-      { id: 'i2', name: 'Sverigefond', type: 'fond', account: 'ISK', costBasis: 80_000, marketValue: 91_500 },
-      { id: 'i3', name: 'Investmentbolag', type: 'aktie', account: 'ISK', costBasis: 45_000, marketValue: 52_300 },
+      { id: 'i1', name: 'Global indexfond', type: 'fond', account: 'ISK', costBasis: 185_000, marketValue: 238_000 },
+      { id: 'i2', name: 'Sverige indexfond', type: 'fond', account: 'ISK', costBasis: 60_000, marketValue: 71_500 },
+      { id: 'i3', name: 'Investmentbolag', type: 'aktie', account: 'ISK', costBasis: 40_000, marketValue: 46_200 },
+      { id: 'i4', name: 'Barnens fondsparande', type: 'fond', account: 'ISK', costBasis: 36_000, marketValue: 44_800 },
+      { id: 'i5', name: 'Räntefond (kort)', type: 'obligation', account: 'ISK', costBasis: 30_000, marketValue: 31_100 },
     ],
     incomes: [
-      { id: 'n1', name: 'Lön person 1', category: 'lon', amount: 32_500, frequency: 'manad' },
-      { id: 'n2', name: 'Lön person 2', category: 'lon', amount: 29_800, frequency: 'manad' },
-      { id: 'n3', name: 'Barnbidrag', category: 'bidrag', amount: 1_250, frequency: 'manad' },
-      { id: 'n4', name: 'Utdelningar', category: 'kapital', amount: 6_000, frequency: 'ar' },
+      { id: 'n1', name: 'Lön vuxen 1', category: 'lon', amount: 32_400, frequency: 'manad' },
+      { id: 'n2', name: 'Lön vuxen 2', category: 'lon', amount: 29_700, frequency: 'manad' },
+      { id: 'n3', name: 'Barnbidrag (2 barn, inkl. flerbarnstillägg)', category: 'bidrag', amount: 2_650, frequency: 'manad' },
+      { id: 'n4', name: 'Uthyrning sommarstuga (2 veckor)', category: 'sidoinkomst', amount: 16_000, frequency: 'ar' },
+      { id: 'n5', name: 'Utdelningar', category: 'kapital', amount: 3_500, frequency: 'ar' },
     ],
     expenses: [
-      { id: 'e1', name: 'Månadsavgift BRF', category: 'boende', amount: 4_850, frequency: 'manad' },
-      { id: 'e2', name: 'El och bredband', category: 'boende', amount: 1_400, frequency: 'manad' },
-      { id: 'e3', name: 'Mat', category: 'mat', amount: 11_000, frequency: 'manad' },
-      { id: 'e4', name: 'Bil: bränsle, skatt, service', category: 'transport', amount: 3_200, frequency: 'manad' },
-      { id: 'e5', name: 'Försäkringar', category: 'forsakring', amount: 9_600, frequency: 'ar' },
-      { id: 'e6', name: 'Förskola och aktiviteter', category: 'barn', amount: 2_300, frequency: 'manad' },
-      { id: 'e7', name: 'Mobil, streaming', category: 'abonnemang', amount: 950, frequency: 'manad' },
-      { id: 'e8', name: 'Semester', category: 'noje', amount: 30_000, frequency: 'ar' },
-      { id: 'e9', name: 'Kläder', category: 'klader', amount: 1_500, frequency: 'manad' },
-      { id: 'e10', name: 'Restaurang och fritid', category: 'noje', amount: 3_000, frequency: 'manad' },
-      { id: 'e11', name: 'Tandvård, gym', category: 'halsa', amount: 600, frequency: 'manad' },
-      { id: 'e12', name: 'Diverse', category: 'ovrigt', amount: 2_500, frequency: 'manad' },
+      // Villa
+      { id: 'e1', name: 'Villa: el och uppvärmning', category: 'boende', amount: 1_900, frequency: 'manad' },
+      { id: 'e2', name: 'Villa: vatten, avlopp, sophämtning', category: 'boende', amount: 1_150, frequency: 'manad' },
+      { id: 'e3', name: 'Villa: fastighetsavgift', category: 'boende', amount: 10_400, frequency: 'ar' },
+      { id: 'e4', name: 'Villa: underhåll och reparationer', category: 'boende', amount: 30_000, frequency: 'ar' },
+      { id: 'e5', name: 'Villa: sotning och övrigt', category: 'boende', amount: 1_500, frequency: 'ar' },
+      { id: 'e6', name: 'Bredband', category: 'abonnemang', amount: 450, frequency: 'manad' },
+      // Sommarstuga
+      { id: 'e7', name: 'Stuga: el', category: 'boende', amount: 600, frequency: 'manad' },
+      { id: 'e8', name: 'Stuga: fastighetsavgift', category: 'boende', amount: 7_300, frequency: 'ar' },
+      { id: 'e9', name: 'Stuga: vägförening, sopor, vatten', category: 'boende', amount: 4_500, frequency: 'ar' },
+      { id: 'e10', name: 'Stuga: underhåll', category: 'boende', amount: 12_000, frequency: 'ar' },
+      // Försäkringar
+      { id: 'e11', name: 'Villahemförsäkring', category: 'forsakring', amount: 6_200, frequency: 'ar' },
+      { id: 'e12', name: 'Fritidshusförsäkring', category: 'forsakring', amount: 2_900, frequency: 'ar' },
+      { id: 'e13', name: 'Barnförsäkringar (2 st)', category: 'forsakring', amount: 3_600, frequency: 'ar' },
+      { id: 'e14', name: 'Bilförsäkring', category: 'forsakring', amount: 6_000, frequency: 'ar' },
+      // Bil och transport
+      { id: 'e15', name: 'Bil: bränsle', category: 'transport', amount: 1_800, frequency: 'manad' },
+      { id: 'e16', name: 'Bil: fordonsskatt', category: 'transport', amount: 1_900, frequency: 'ar' },
+      { id: 'e17', name: 'Bil: service, däck, besiktning', category: 'transport', amount: 7_000, frequency: 'ar' },
+      { id: 'e18', name: 'Kollektivtrafik', category: 'transport', amount: 1_000, frequency: 'manad' },
+      // Vardag
+      { id: 'e19', name: 'Mat och hushållsartiklar', category: 'mat', amount: 12_500, frequency: 'manad' },
+      { id: 'e20', name: 'Luncher ute', category: 'mat', amount: 1_200, frequency: 'manad' },
+      { id: 'e21', name: 'Barn: fritids och förskola', category: 'barn', amount: 1_800, frequency: 'manad' },
+      { id: 'e22', name: 'Barn: aktiviteter och fickpengar', category: 'barn', amount: 1_200, frequency: 'manad' },
+      { id: 'e23', name: 'Kläder och skor', category: 'klader', amount: 1_800, frequency: 'manad' },
+      { id: 'e24', name: 'Mobilabonnemang (4 st)', category: 'abonnemang', amount: 800, frequency: 'manad' },
+      { id: 'e25', name: 'Streaming och tidningar', category: 'abonnemang', amount: 450, frequency: 'manad' },
+      { id: 'e26', name: 'Gym', category: 'halsa', amount: 700, frequency: 'manad' },
+      { id: 'e27', name: 'Tandvård och vård', category: 'halsa', amount: 5_000, frequency: 'ar' },
+      { id: 'e28', name: 'Restaurang och nöje', category: 'noje', amount: 2_000, frequency: 'manad' },
+      { id: 'e29', name: 'Semesterresa', category: 'noje', amount: 35_000, frequency: 'ar' },
+      { id: 'e30', name: 'Julklappar, presenter, kalas', category: 'ovrigt', amount: 9_000, frequency: 'ar' },
+      { id: 'e31', name: 'Diverse', category: 'ovrigt', amount: 1_200, frequency: 'manad' },
     ],
     goals: [
-      { id: 'g1', name: 'Buffert 6 månader', kind: 'sparande', targetAmount: 150_000, savedAmount: 85_000, deadline: '2027-12-31' },
-      { id: 'g2', name: 'Nettoförmögenhet 3 mkr', kind: 'nettoformogenhet', targetAmount: 3_000_000, savedAmount: 0, deadline: '2030-12-31' },
-      { id: 'g3', name: 'Bli av med CSN och billån', kind: 'skuldfri', targetAmount: 2_450_000, savedAmount: 0, startAmount: 2_625_000, deadline: '2029-06-30' },
+      { id: 'g1', name: 'Buffert: 3 månaders utgifter', kind: 'sparande', targetAmount: 150_000, savedAmount: 90_000, deadline: '2027-12-31' },
+      { id: 'g2', name: 'Nettoförmögenhet 5 miljoner', kind: 'nettoformogenhet', targetAmount: 5_000_000, savedAmount: 0, deadline: '2031-12-31' },
+      { id: 'g3', name: 'Bli av med billån och CSN', kind: 'skuldfri', targetAmount: 3_500_000, savedAmount: 0, startAmount: 3_815_000, deadline: '2030-12-31' },
+      { id: 'g4', name: 'Ny bil kontant', kind: 'sparande', targetAmount: 250_000, savedAmount: 0, deadline: '2030-06-30' },
     ],
   };
 }

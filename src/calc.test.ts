@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balanceSheet, debtCosts, goalProgress, investmentSummary, loanToValue, monthsBetween, monthsToPayoff } from './calc';
-import { emptyHousehold, exampleHousehold, normalize } from './store';
+import { emptyHousehold, normalize } from './store';
+import { fixture as exampleHousehold } from './fixture.test-data';
 
 describe('balansräkning', () => {
   it('summerar tillgångar, skulder och eget kapital', () => {
