@@ -114,7 +114,7 @@ export function useHousehold() {
 
 /**
  * Exempeldata: en svensk familj med två vuxna och två barn i villa, med en bil och en sommarstuga.
- * Uppskattade nivåer för 2026, avrundade. Lönerna är efter skatt (ca 42 000 och 38 000 kr före skatt).
+ * Uppskattade nivåer för 2026, avrundade. Lönerna är efter skatt (100 000 och 80 000 kr före skatt, ca 32 % kommunalskatt).
  */
 export function exampleHousehold(): Household {
   return {
@@ -144,8 +144,8 @@ export function exampleHousehold(): Household {
       { id: 'i5', name: 'Räntefond (kort)', type: 'obligation', account: 'ISK', costBasis: 30_000, marketValue: 31_100 },
     ],
     incomes: [
-      { id: 'n1', name: 'Lön vuxen 1', category: 'lon', amount: 32_400, frequency: 'manad' },
-      { id: 'n2', name: 'Lön vuxen 2', category: 'lon', amount: 29_700, frequency: 'manad' },
+      { id: 'n1', name: 'Lön vuxen 1', category: 'lon', amount: 63_500, frequency: 'manad' },
+      { id: 'n2', name: 'Lön vuxen 2', category: 'lon', amount: 54_000, frequency: 'manad' },
       { id: 'n3', name: 'Barnbidrag (2 barn, inkl. flerbarnstillägg)', category: 'bidrag', amount: 2_650, frequency: 'manad' },
       { id: 'n4', name: 'Uthyrning sommarstuga (2 veckor)', category: 'sidoinkomst', amount: 16_000, frequency: 'ar' },
       { id: 'n5', name: 'Utdelningar', category: 'kapital', amount: 3_500, frequency: 'ar' },
